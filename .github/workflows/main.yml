@@ -1,37 +1,35 @@
 
 name: My First GitHub Action
 
-# When should this workflow run?
 on:
   push:
     branches:
       - main
-
   workflow_dispatch:
 
-# Jobs to execute
 jobs:
   first-job:
     name: Hello GitHub Actions
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1
       - name: Welcome Message
-        run: echo "Hello Pawan! Welcome to GitHub Actions."
+        run: |
+          echo "Hello Pawan!"
+          echo "Welcome to GitHub Actions."
 
-      # Step 2
       - name: Show Repository Name
-        run: echo "Repository: ${{ github.repository }}"
+        run: |
+          echo "Repository: ${{ github.repository }}"
 
-      # Step 3
       - name: Show Branch Name
-        run: echo "Branch: ${{ github.ref_name }}"
+        run: |
+          echo "Branch: ${{ github.ref_name }}"
 
-      # Step 4
       - name: Show Current Date
-        run: date
+        run: |
+          date
 
-      # Step 5
       - name: Success Message
-        run: echo "GitHub Actions workflow completed successfully!"
+        run: |
+          echo "GitHub Actions workflow completed successfully!"
